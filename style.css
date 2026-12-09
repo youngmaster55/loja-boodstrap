@@ -46,11 +46,12 @@ body {
     font-size: 16px;
 }
 
-.links a:hover {
-    color: #c49a5a;
+.links a:hover,
+.links a.ativo {
+    color: #cba66d;
 }
 
-/* Banner */
+/* Banner da página inicial */
 .banner {
     min-height: 610px;
     display: flex;
@@ -63,7 +64,7 @@ body {
             rgba(18, 20, 16, 0.55),
             rgba(18, 20, 16, 0.25)
         ),
-        url("https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/1686,/0/default.jpg");
+        url("imagens/image.png");
 
     background-size: cover;
     background-position: center;
@@ -87,7 +88,6 @@ body {
     font-size: 64px;
     line-height: 1.15;
     margin: 25px 0;
-    max-width: 650px;
 }
 
 .banner p {
@@ -97,6 +97,7 @@ body {
     margin-bottom: 25px;
 }
 
+/* Botões */
 .botao-banner {
     display: inline-block;
     background-color: #a77b43;
@@ -112,6 +113,20 @@ body {
     color: white;
 }
 
+.botao-secundario {
+    display: inline-block;
+    color: #76512e;
+    border: 1px solid #a77b43;
+    padding: 12px 20px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.botao-secundario:hover {
+    background-color: #a77b43;
+    color: white;
+}
+
 /* Apresentação */
 .apresentacao {
     padding-top: 80px;
@@ -120,13 +135,15 @@ body {
 
 .apresentacao h2,
 .titulo-secao h2,
-.sobre h2 {
+.sobre-conteudo h2,
+.chamada h2 {
     font-family: Georgia, serif;
     font-size: 38px;
     margin: 20px 0;
 }
 
-.apresentacao p {
+.apresentacao p,
+.sobre-conteudo p {
     color: #70695f;
     line-height: 1.8;
     font-size: 16px;
@@ -136,6 +153,35 @@ body {
     width: 100%;
     height: 340px;
     object-fit: cover;
+}
+
+/* Chamada da página inicial */
+.chamada {
+    background-color: #ebe5d9;
+    padding: 75px 15px;
+}
+
+.chamada p {
+    color: #756c60;
+    margin-bottom: 25px;
+}
+
+/* Título das páginas */
+.pagina-topo {
+    background-color: #30271e;
+    color: white;
+    padding: 75px 0;
+}
+
+.pagina-topo h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.pagina-topo p {
+    color: #d6cbb9;
+    font-size: 17px;
 }
 
 /* Explorar */
@@ -188,7 +234,7 @@ body {
     color: #786b59;
 }
 
-/* Cartões */
+/* Cartões das obras */
 .cartao {
     height: 100%;
     background-color: #fffdf8;
@@ -243,7 +289,7 @@ body {
     color: white;
 }
 
-/* Detalhes */
+/* Detalhes da obra */
 .detalhes {
     background-color: #fffdf8;
     padding: 30px;
@@ -279,21 +325,16 @@ body {
     line-height: 1.8;
 }
 
-/* Sobre */
-.sobre {
-    padding: 90px 15px;
-    background-color: #f6f3ed;
+/* Página sobre */
+.sobre-conteudo {
+    padding-top: 75px;
+    padding-bottom: 75px;
 }
 
-.sobre h2 {
-    font-size: 36px;
-}
-
-.sobre p {
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.8;
-    color: #756c60;
+.bloco-sobre {
+    border-top: 1px solid #d8cbb8;
+    margin-top: 65px;
+    padding-top: 40px;
 }
 
 /* Rodapé */
@@ -334,7 +375,7 @@ body {
     font-size: 13px;
 }
 
-/* Celulares */
+/* Responsividade */
 @media (max-width: 768px) {
 
     .menu {
@@ -348,7 +389,6 @@ body {
 
     .banner {
         min-height: 520px;
-        background-position: center;
     }
 
     .banner h1 {
@@ -359,14 +399,16 @@ body {
         font-size: 16px;
     }
 
-    .apresentacao {
+    .apresentacao,
+    .sobre-conteudo {
         padding-top: 55px;
         padding-bottom: 55px;
     }
 
     .apresentacao h2,
     .titulo-secao h2,
-    .sobre h2 {
+    .sobre-conteudo h2,
+    .chamada h2 {
         font-size: 30px;
     }
 
