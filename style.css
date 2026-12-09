@@ -1,0 +1,414 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f6f3ed;
+    color: #29271f;
+}
+
+/* Menu */
+.topo {
+    background-color: #24241f;
+    padding: 22px 0;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fffaf0;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.links {
+    display: flex;
+    gap: 35px;
+}
+
+.links a {
+    color: #d7d1c6;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.links a:hover {
+    color: #c49a5a;
+}
+
+/* Banner */
+.banner {
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(18, 20, 16, 0.92),
+            rgba(18, 20, 16, 0.55),
+            rgba(18, 20, 16, 0.25)
+        ),
+        url("https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/1686,/0/default.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-conteudo {
+    color: white;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.subtitulo {
+    color: #cba66d;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.banner h1 {
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 1.15;
+    margin: 25px 0;
+    max-width: 650px;
+}
+
+.banner p {
+    font-size: 19px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+.botao-banner {
+    display: inline-block;
+    background-color: #a77b43;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.botao-banner:hover {
+    background-color: #805b2e;
+    color: white;
+}
+
+/* Apresentação */
+.apresentacao {
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.apresentacao h2,
+.titulo-secao h2,
+.sobre h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.apresentacao p {
+    color: #70695f;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.imagem-apresentacao {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+
+/* Explorar */
+.explorar {
+    background-color: #ebe5d9;
+    padding: 75px 0;
+}
+
+.titulo-secao {
+    margin-bottom: 40px;
+}
+
+.titulo-secao p {
+    color: #756c60;
+}
+
+.form-pesquisa {
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.form-control {
+    padding: 15px;
+    border: 1px solid #d2c6b2;
+    background-color: #fffdf8;
+}
+
+.form-control:focus {
+    border-color: #a77b43;
+    box-shadow: 0 0 0 2px #a77b4325;
+}
+
+.btn-pesquisar {
+    background-color: #76512e;
+    color: white;
+    padding: 12px 25px;
+}
+
+.btn-pesquisar:hover {
+    background-color: #4e3520;
+    color: white;
+}
+
+.resultados h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+#quantidade {
+    color: #786b59;
+}
+
+/* Cartões */
+.cartao {
+    height: 100%;
+    background-color: #fffdf8;
+    border: 1px solid #e0d7c8;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.cartao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+.cartao img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.cartao-conteudo {
+    padding: 22px;
+}
+
+.cartao h4 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.cartao p {
+    font-size: 14px;
+    color: #756b5e;
+}
+
+.sem-imagem {
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ded4c2;
+    color: #76664f;
+}
+
+.btn-detalhes {
+    background-color: #a77b43;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-detalhes:hover {
+    background-color: #79552f;
+    color: white;
+}
+
+/* Detalhes */
+.detalhes {
+    background-color: #fffdf8;
+    padding: 30px;
+    margin-top: 50px;
+    border: 1px solid #d8c8ad;
+}
+
+.detalhes h3,
+.detalhes h4 {
+    font-family: Georgia, serif;
+}
+
+.btn-fechar {
+    background-color: #29271f;
+    color: white;
+}
+
+.btn-fechar:hover {
+    background-color: #51483c;
+    color: white;
+}
+
+.imagem-detalhe {
+    display: block;
+    max-width: 100%;
+    max-height: 480px;
+    margin: 0 auto 25px;
+    object-fit: contain;
+}
+
+.detalhes p {
+    color: #70695f;
+    line-height: 1.8;
+}
+
+/* Sobre */
+.sobre {
+    padding: 90px 15px;
+    background-color: #f6f3ed;
+}
+
+.sobre h2 {
+    font-size: 36px;
+}
+
+.sobre p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #756c60;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: #24241f;
+    color: #eee6d8;
+    padding: 45px 0 25px;
+    text-align: center;
+}
+
+.rodape h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.rodape p {
+    color: #c4bcae;
+    margin-top: 12px;
+}
+
+.rodape a {
+    color: #cba66d;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+.linha {
+    height: 1px;
+    background-color: #514b40;
+    margin: 25px 0;
+}
+
+.rodape span {
+    color: #a9a195;
+    font-size: 13px;
+}
+
+/* Celulares */
+@media (max-width: 768px) {
+
+    .menu {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .links {
+        gap: 25px;
+    }
+
+    .banner {
+        min-height: 520px;
+        background-position: center;
+    }
+
+    .banner h1 {
+        font-size: 43px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .apresentacao {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .apresentacao h2,
+    .titulo-secao h2,
+    .sobre h2 {
+        font-size: 30px;
+    }
+
+    .imagem-apresentacao {
+        height: 260px;
+    }
+
+    .explorar {
+        padding: 55px 0;
+    }
+
+    .form-pesquisa .input-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-pesquisa .btn-pesquisar {
+        width: 100%;
+    }
+
+    .detalhes {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .links {
+        gap: 18px;
+    }
+
+    .links a {
+        font-size: 14px;
+    }
+
+    .banner h1 {
+        font-size: 36px;
+    }
+
+}
