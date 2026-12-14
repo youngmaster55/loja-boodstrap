@@ -1,198 +1,161 @@
+// SCRIPT ESCRITO POR VICTOR GABRIEL
 
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
+const API = "https://openaccess-api.clevelandart.org/api";
 
-const PORTA = 3000;
-const API = "https://api.artic.edu/api/v1";
-
-const campos = [
-    "id",
-    "title",
-    "artist_title",
-    "artist_display",
-    "date_display",
-    "image_id",
-    "medium_display",
-    "dimensions",
-    "description",
-    "place_of_origin",
-    "credit_line",
-    "style_title",
-    "classification_title"
-].join(",");
+const formulario = document.getElementById("formPesquisa");
+const campoPesquisa = document.getElementById("campoPesquisa");
+const listaObras = document.getElementById("listaObras");
+const mensagem = document.getElementById("mensagem");
+const quantidade = document.getElementById("quantidade");
+const areaDetalhes = document.getElementById("areaDetalhes");
+const conteudoDetalhes = document.getElementById("conteudoDetalhes");
+const fecharDetalhes = document.getElementById("fecharDetalhes");
+const botaoPesquisar = document.getElementById("botaoPesquisar");
 
 
-// Envia respostas em JSON
-function responderJSON(res, status, dados) {
+// essa função pesquisa as obras no museu
+async function pesquisarObras(termo) {
 
-    res.writeHead(status, {
-        "Content-Type": "application/json; charset=utf-8"
-    });
-
-    res.end(JSON.stringify(dados));
-
-}
-
-
-// Consulta a API oficial
-async function consultarAPI(url, res) {
+    listaObras.innerHTML = "";
+    quantidade.textContent = "";
+    mensagem.textContent = "Carregando obras...";
+    areaDetalhes.hidden = true;
+    botaoPesquisar.disabled = true;
 
     try {
+        const url = `${API}/artworks/?q=${encodeURIComponent(termo)}&has_image=1&cc0=1&limit=12`;
+        const resposta = await fetch(url);
 
-        const resposta = await fetch(url, {
-            headers: {
-                "Accept": "application/json",
-                "AIC-User-Agent": "Reliquias-do-Tempo"
-            }
-        });
+        if (!resposta.ok) throw new Error("Erro ao consultar o museu.");
 
-        const texto = await resposta.text();
+        const dados = await resposta.json();
 
-        if (!resposta.ok) {
+        listaObras.innerHTML = "";
 
-            console.log("Erro da API:", resposta.status, texto);
-
-            responderJSON(res, resposta.status, {
-                erro: "A API recusou a requisição.",
-                status: resposta.status
-            });
-
+        if (!dados.data || dados.data.length === 0) {
+            mensagem.textContent = "Nenhuma obra encontrada. Tente outra pesquisa.";
             return;
         }
 
-        res.writeHead(200, {
-            "Content-Type": "application/json; charset=utf-8"
-        });
+        mensagem.textContent = "";
+        quantidade.textContent = `${dados.data.length} obras encontradas`;
 
-        res.end(texto);
+        dados.data.forEach(function(obra) {
+
+            const imagem = obra.images?.web?.url;
+            const artista = obra.creators?.map(c => c.description).join(", ") || "Artista não informado";
+            const titulo = obra.title || "Obra sem título";
+            const data = obra.creation_date || "Data não informada";
+
+            const card = document.createElement("div");
+            card.className = "col-md-4";
+
+            card.innerHTML = `
+                <div class="card h-100">
+                    <img src="${imagem}" class="card-img-top" alt="${titulo}">
+                    <div class="card-body">
+                        <h5 class="card-title">${titulo}</h5>
+                        <p class="card-text">${artista}</p>
+                        <p class="card-text">${data}</p>
+                        <button class="btn btn-pesquisar" data-id="${obra.id}">
+                            Ver mais
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            listaObras.appendChild(card);
+        });
 
     } catch (erro) {
-
-        console.log("Erro ao acessar a API:", erro.message);
-
-        responderJSON(res, 502, {
-            erro: "Não foi possível conectar ao Art Institute of Chicago."
-        });
-
+        console.log(erro);
+        mensagem.textContent = "Não foi possível carregar as obras. Tente novamente.";
     }
-
+    finally {
+        botaoPesquisar.disabled = false;
+    }
 }
 
 
-// Servidor
-const servidor = http.createServer(async function(req, res) {
+// essa função busca os detalhes de uma obra
+async function buscarDetalhes(id) {
 
-    const endereco = new URL(req.url, `http://localhost:${PORTA}`);
+    conteudoDetalhes.innerHTML = "<p>Carregando informações...</p>";
+    areaDetalhes.hidden = false;
 
-    // Pesquisa de obras
-    if (endereco.pathname === "/api/search") {
+    try {
+        const resposta = await fetch(`${API}/artworks/${encodeURIComponent(id)}`);
 
-        const termo = endereco.searchParams.get("q");
-
-        if (!termo || !termo.trim()) {
-
-            responderJSON(res, 400, {
-                erro: "Digite um termo para pesquisar."
-            });
-
-            return;
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar detalhes.");
         }
 
-        const parametros = new URLSearchParams();
+        const resultado = await resposta.json();
+        const obra = resultado.data;
 
-        parametros.set("q", termo.trim());
-        parametros.set("size", "12");
-        parametros.set("fields", campos);
+        const imagem = obra.images?.web?.url;
+        const artista = obra.creators?.map(c => c.description).join(", ") || "Não informado";
 
-        const url = `${API}/artworks/search?${parametros.toString()}`;
+        const descricao = obra.wall_description ||
+                          obra.did_you_know ||
+                          obra.tombstone ||
+                          "Não há uma descrição disponível para esta obra.";
 
-        await consultarAPI(url, res);
+        conteudoDetalhes.innerHTML = `
+        <div class="row g-4">
+            <div class="col-md-5">
+                <img src="${imagem}" class="img-fluid rounded" alt="${obra.title}">
+            </div>
 
-        return;
+            <div class="col-md-7">
+                <h2>${obra.title || "Obra sem título"}</h2>
+                <p><strong>Artista:</strong> ${artista}</p>
+                <p><strong>Data:</strong> ${obra.creation_date || "Não informada"}</p>
+                <p><strong>Técnica:</strong> ${obra.technique || "Não informada"}</p>
+                <p><strong>Cultura:</strong> ${obra.culture || "Não informada"}</p>
+                <p><strong>Departamento:</strong> ${obra.department || "Não informado"}</p>
+
+                <hr>
+                <h5>Sobre a obra</h5>
+                <p>${descricao}</p>
+
+                <a href="${obra.url}" target="_blank" rel="noopener noreferrer">
+                    Ver no site do museu
+                </a>
+            </div>
+        </div>
+        `;
+
+        areaDetalhes.scrollIntoView({ behavior: "smooth" });
+
+    } catch (erro) {
+        console.log(erro);
+        conteudoDetalhes.innerHTML = "<p>Não foi possível carregar os detalhes desta obra.</p>";
     }
+}
 
 
-    // Detalhes de uma obra
-    if (endereco.pathname.startsWith("/api/artworks/")) {
+// Quando clicar em pesquisar
+formulario.addEventListener("submit", function(evento) {
+    evento.preventDefault();
+    const termo = campoPesquisa.value.trim();
 
-        const id = endereco.pathname.split("/").pop();
-
-        if (!/^\d+$/.test(id)) {
-
-            responderJSON(res, 400, {
-                erro: "Identificador inválido."
-            });
-
-            return;
-        }
-
-        const parametros = new URLSearchParams();
-
-        parametros.set("fields", campos);
-
-        const url = `${API}/artworks/${id}?${parametros.toString()}`;
-
-        await consultarAPI(url, res);
-
-        return;
+    if (termo !== "") {
+        pesquisarObras(termo);
     }
-
-
-    // Abre os arquivos do projeto
-    let arquivo = endereco.pathname === "/"
-        ? "index.html"
-        : endereco.pathname.substring(1);
-
-    const caminho = path.resolve(__dirname, arquivo);
-
-    if (!caminho.startsWith(__dirname + path.sep)) {
-
-        responderJSON(res, 403, {
-            erro: "Acesso não permitido."
-        });
-
-        return;
-    }
-
-    const tipos = {
-        ".html": "text/html; charset=utf-8",
-        ".css": "text/css; charset=utf-8",
-        ".js": "text/javascript; charset=utf-8",
-        ".png": "image/png",
-        ".jpg": "image/jpeg",
-        ".jpeg": "image/jpeg",
-        ".webp": "image/webp"
-    };
-
-    fs.readFile(caminho, function(erro, conteudo) {
-
-        if (erro) {
-
-            res.writeHead(404);
-            res.end("Arquivo não encontrado.");
-
-            return;
-        }
-
-        const extensao = path.extname(caminho);
-
-        res.writeHead(200, {
-            "Content-Type": tipos[extensao] || "application/octet-stream"
-        });
-
-        res.end(conteudo);
-
-    });
-
 });
 
-servidor.listen(PORTA, function() {
 
-    console.log("--------------------------------");
-    console.log("Relíquias do Tempo está online!");
-    console.log(`Acesse: http://localhost:${PORTA}`);
-    console.log("--------------------------------");
+// Botões de ver mais
+listaObras.addEventListener("click", function(evento) {
 
+    const botao = evento.target.closest("button[data-id]");
+    if (botao) {
+        buscarDetalhes(botao.dataset.id);
+    }
 });
 
+// Fechar detalhes
+fecharDetalhes.addEventListener("click", function() {
+    areaDetalhes.hidden = true;
+});
